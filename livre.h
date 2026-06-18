@@ -4,6 +4,11 @@
 #include <stdbool.h>
 
 #define MAX_LIVRES 100
+#define RESET "\033[0m"
+#define VERT  "\033[32m"
+#define ROUGE "\033[31m"
+#define JAUNE "\033[33m"
+#define CYAN  "\033[36m"
 
 typedef struct {
     char titre[100];
@@ -23,5 +28,9 @@ void modifier_livre(void);
 void emprunter_rendre_livre(void);
 void sauvegarder_et_quitter(void);
 void recharger_livres(void);
+void message_succes(const char *msg);
+void message_erreur(const char *msg);
+void pause_entree(void);
+void vider_buffer(void);
 
 #endif

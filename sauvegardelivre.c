@@ -5,7 +5,7 @@ void sauvegarder_et_quitter(void) {
     FILE *file = fopen("livres.txt", "w");
 
     if (file == NULL) {
-        printf("Erreur: impossible de sauvegarder les livres.\n");
+        message_erreur("Impossible de sauvegarder les livres.");
         return;
     }
 
@@ -18,7 +18,8 @@ void sauvegarder_et_quitter(void) {
     }
 
     fclose(file);
-    printf("Sauvegarde effectuée (%d livre(s)).\n", nb_livres);
+    message_succes("Sauvegarde effectuée.");
+    printf("  %d livre(s) enregistré(s) dans livres.txt\n", nb_livres);
 }
 
 void recharger_livres(void) {
@@ -45,6 +46,7 @@ void recharger_livres(void) {
 
     fclose(file);
     if (nb_livres > 0) {
-        printf("%d livre(s) chargé(s) depuis livres.txt\n", nb_livres);
+        message_succes("Chargement terminé.");
+        printf("  %d livre(s) chargé(s) depuis livres.txt\n", nb_livres);
     }
 }
