@@ -8,8 +8,7 @@ void emprunter_rendre_livre(void) {
 
     printf("%s--- Emprunter / Rendre ---%s\n\n", JAUNE, RESET);
     printf("Titre du livre : ");
-    scanf("%99s", titre);
-    vider_buffer();
+    lire_ligne(titre, sizeof(titre));
 
     for (int i = 0; i < nb_livres; i++) {
         if (strcmp(livres[i].titre, titre) == 0) {

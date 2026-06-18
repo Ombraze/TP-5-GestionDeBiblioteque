@@ -32,5 +32,7 @@ void message_succes(const char *msg);
 void message_erreur(const char *msg);
 void pause_entree(void);
 void vider_buffer(void);
+void lire_ligne(char *buffer, int taille);
+void lire_entier(int *valeur);
 
 #endif

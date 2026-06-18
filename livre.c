@@ -10,12 +10,10 @@ void message_succes(const char *msg) {
     printf("%s[OK]%s %s\n", VERT, RESET, msg);
 }
 
-/* Affiche un message d'erreur en rouge */
 void message_erreur(const char *msg) {
     printf("%s[X]%s %s\n", ROUGE, RESET, msg);
 }
 
-/* Attend que l'utilisateur appuie sur Entrée */
 void pause_entree(void) {
     char ligne[256];
     printf("\nAppuyez sur Entree pour continuer...");
@@ -23,11 +21,26 @@ void pause_entree(void) {
     fgets(ligne, sizeof(ligne), stdin);
 }
 
-/* Vide le buffer clavier (utile après un scanf) */
 void vider_buffer(void) {
     int c;
     while ((c = getchar()) != '\n' && c != EOF) {
     }
+}
+
+void lire_ligne(char *buffer, int taille) {
+    fflush(stdout);
+    if (fgets(buffer, taille, stdin) != NULL) {
+        int len = strlen(buffer);
+        if (len > 0 && buffer[len - 1] == '\n') {
+            buffer[len - 1] = '\0';
+        }
+    }
+}
+
+void lire_entier(int *valeur) {
+    char ligne[32];
+    lire_ligne(ligne, sizeof(ligne));
+    sscanf(ligne, "%d", valeur);
 }
 
 void ajouter_livre(void) {
@@ -38,14 +51,13 @@ void ajouter_livre(void) {
 
     printf("%s--- Ajouter un livre ---%s\n\n", JAUNE, RESET);
     printf("Titre : ");
-    scanf("%99s", livres[nb_livres].titre);
-    printf("Auteur : ");
-    scanf("%99s", livres[nb_livres].auteur);
-    printf("Année de publication : ");
-    scanf("%d", &livres[nb_livres].annee_publication);
+    lire_ligne(livres[nb_livres].titre, sizeof(livres[nb_livres].titre));
+    printf("\nAuteur : ");
+    lire_ligne(livres[nb_livres].auteur, sizeof(livres[nb_livres].auteur));
+    printf("\nAnnée de publication : ");
+    lire_entier(&livres[nb_livres].annee_publication);
     livres[nb_livres].disponible = true;
     nb_livres++;
-    vider_buffer();
     message_succes("Livre ajouté avec succès.");
 }
 
@@ -56,8 +68,6 @@ void afficher_livres(void) {
     }
 
     printf("%s--- Liste des livres ---%s\n\n", JAUNE, RESET);
-
-    /* En-tête du tableau en jaune */
     printf("%s", JAUNE);
     printf("+-----+----------------------+----------------------+--------+--------------+\n");
     printf("| N°  | Titre                | Auteur               | Année  | Statut       |\n");
@@ -89,8 +99,7 @@ void rechercher_livre(void) {
 
     printf("%s--- Rechercher un livre ---%s\n\n", JAUNE, RESET);
     printf("Titre à rechercher : ");
-    scanf("%99s", titre);
-    vider_buffer();
+    lire_ligne(titre, sizeof(titre));
 
     for (int i = 0; i < nb_livres; i++) {
         if (strcmp(livres[i].titre, titre) == 0) {
@@ -120,8 +129,7 @@ void supprimer_livre(void) {
 
     printf("%s--- Supprimer un livre ---%s\n\n", JAUNE, RESET);
     printf("Titre à supprimer : ");
-    scanf("%99s", titre);
-    vider_buffer();
+    lire_ligne(titre, sizeof(titre));
 
     for (int i = 0; i < nb_livres; i++) {
         if (strcmp(livres[i].titre, titre) == 0) {
@@ -146,17 +154,17 @@ void modifier_livre(void) {
 
     printf("%s--- Modifier un livre ---%s\n\n", JAUNE, RESET);
     printf("Titre du livre à modifier : ");
-    scanf("%99s", titre);
+    lire_ligne(titre, sizeof(titre));
 
     for (int i = 0; i < nb_livres; i++) {
         if (strcmp(livres[i].titre, titre) == 0) {
+            printf("\n%sNouvelles informations :%s\n\n", JAUNE, RESET);
             printf("Nouveau titre : ");
-            scanf("%99s", livres[i].titre);
-            printf("Nouvel auteur : ");
-            scanf("%99s", livres[i].auteur);
-            printf("Nouvelle année de publication : ");
-            scanf("%d", &livres[i].annee_publication);
-            vider_buffer();
+            lire_ligne(livres[i].titre, sizeof(livres[i].titre));
+            printf("\nNouvel auteur : ");
+            lire_ligne(livres[i].auteur, sizeof(livres[i].auteur));
+            printf("\nNouvelle année de publication : ");
+            lire_entier(&livres[i].annee_publication);
             trouve = 1;
             message_succes("Livre modifié avec succès.");
             break;
@@ -164,7 +172,6 @@ void modifier_livre(void) {
     }
 
     if (!trouve) {
-        vider_buffer();
         message_erreur("Livre non trouvé.");
     }
 }
